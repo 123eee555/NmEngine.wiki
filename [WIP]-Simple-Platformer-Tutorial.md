@@ -14,7 +14,7 @@
 #### 1. Prologue
 This tutorial assumes you know how to use your IDE of choice and that you have basic knowledge of java syntax and object oriented programming, if not, some good resources to start with are [thenewboston's] (https://www.youtube.com/channel/UCJbPGzawDH1njbqV-D5HqKw) java tutorial series', along with the java documentation on the oracle website. Good luck!
 
-#### 2. Setting Up Nmengine
+#### 2. Setting Up NmEngine
 Setting up NmEngine is simple, all you have to do is add the jar to your project's build path. After you've added the jar, you can reference and import NmEngine class' like any other library
 
 #### 3. Creating the Game Window
