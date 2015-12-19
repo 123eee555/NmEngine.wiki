@@ -1,13 +1,21 @@
 #Creating a Simple Platformer with NmEngine
 ####Index
 [1. Prologue](#1-prologue)
+
 [2. Setting up NmEngine](#2-setting-up-nmengine)
+
 [3. Creating the game window](#3-creating-the-game-window)
+
 [4. Setting up a menu screen](#4-setting-up-a-menu-screen)
+
 [5. Creating a player and playstate](#5-creating-a-player-and-playstate)
+
 [6. Moving your player](#8-moving-your-player)
+
 [7. Designing levels](#7-designing-levels)
+
 [8. Moving between levels](#8-moving-between-levels)
+
 [9. End Screen](#9-end-screen)
 
 ---
