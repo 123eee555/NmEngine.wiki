@@ -40,7 +40,7 @@ To create a basic game window in Engine, you simply create an instance of me.nim
 
 After the Game class is instanced, it automatically creates a window of specified size and loads the state provided
 
-#### 3. Setting Up a Menu Screen
+#### 4. Setting Up a Menu Screen
 You'll notice that we instance a MenuState that doesn't exist in the last step, we'll create that now, the state class is a simple extension of the group class, a state has a collection of children that it updates and draws, the basic format of the state class is
 
 	import me.nimnon.nmengine.Game;
@@ -86,7 +86,7 @@ We start by instancing the title text and button
 
 Notice the start button code, since java cannot pass methods through parameters as callbacks, you must define what the button does when you instance it, in this case, we switch the state to the playstate, which we are about to make
 
-#### 4. Creating a Player and PlayState
+#### 5. Creating a Player and PlayState
 Setting up the PlayState is easy, we just instance two classes, one is the player (We havent created him quite yet) the other is a temporary floor sprite.
 
 	import me.nimnon.nmengine.entity.Sprite;
@@ -116,3 +116,60 @@ Setting up the PlayState is easy, we just instance two classes, one is the playe
 			
 		}
 	}
+
+You'll notice this will not compile, that's because we have not made a player class yet!
+Creating new objects is easy as all you need to do is extend whatever class you are trying to build on, for us, we want to make a new Player class that extends the Sprite class
+
+	import java.awt.Color;
+	
+	import me.nimnon.nmengine.Game;
+	import me.nimnon.nmengine.entity.Sprite;
+	
+	public class Player extends Sprite {
+	
+		public boolean cheats = true;
+		public double dragSpeed = 512+256;
+		public double maxSpeed = 400;
+		public double moveSpeed = 1200;
+		public double jumpHeight = 150;
+		public double fallSpeed = 1024; //Note, this is also the max jump height due to our maxVelocity
+	
+		public Player(double x, double y) {
+			super(x, y);
+			// TODO Auto-generated constructor stub
+		}
+	
+		public void create() {
+			super.create();
+			makeGraphic(24, 32, Color.orange);
+			maxVelocity.setLocation(maxSpeed,fallSpeed);
+			drag.setLocation(dragSpeed, 0);
+		}
+	
+		public void update() {
+			super.update();
+			acceleration.y = fallSpeed;
+			acceleration.x = 0;
+	
+			if (Game.getKeyPressed(68))
+				acceleration.x = moveSpeed;
+	
+			if (Game.getKeyPressed(65))
+				acceleration.x = -moveSpeed;
+			
+			if (Game.getKeyPressed(32) && touching[0])
+				velocity.y = -Math.sqrt(2*fallSpeed*jumpHeight);
+			
+			if(y > 500 && cheats)
+			{
+				y = -32;
+			}
+		}
+	
+	}
+
+Golly gee it moves! Now some of that may not make sense if you're unfarmiliar with how the engine calculates movement, but I will do my best to explain the bits that aren't so self explanatory
+The getKeyPressed methods use ascii key codes for key querying, look up a chart, it will have each code and the key it matches up to
+the jump logic is a small equation that ensures you reach the jumpHeight, it takes into account fallSpeed and the jump height, and poops out an answer (Through my testing, this answer is not always 100% accurate, even though the equation is correct, probably something wrong with my gameobject physics)
+The little if statement at the very bottom just makes sure we don't get lost to the void if we fall off of our testing stage
+
