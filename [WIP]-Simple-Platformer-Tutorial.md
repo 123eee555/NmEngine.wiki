@@ -1,22 +1,14 @@
 #Creating a Simple Platformer with NmEngine
 ####Index
-[1. Prologue](#1-prologue)
-
-[2. Setting up NmEngine](#2-setting-up-nmengine)
-
-[3. Creating the game window](#3-creating-the-game-window)
-
-[4. Setting up a menu screen](#4-setting-up-a-menu-screen)
-
-[5. Creating a player and playstate](#5-creating-a-player-and-playstate)
-
-[6. Moving your player](#8-moving-your-player)
-
-[7. Designing levels](#7-designing-levels)
-
-[8. Moving between levels](#8-moving-between-levels)
-
-[9. End Screen](#9-end-screen)
+1. [Prologue](#1-prologue)
+2. [Setting up NmEngine](#2-setting-up-nmengine)
+3. [Creating the game window](#3-creating-the-game-window)
+4. [Setting up a menu screen](#4-setting-up-a-menu-screen)
+5. [Creating a player and playstate](#5-creating-a-player-and-playstate)
+6. [Moving your player](#8-moving-your-player)
+7. [Designing levels](#7-designing-levels)
+8. [Moving between levels](#8-moving-between-levels)
+9. [End Screen](#9-end-screen)
 
 ---
 #### 1. Prologue
@@ -94,4 +86,33 @@ We start by instancing the title text and button
 
 Notice the start button code, since java cannot pass methods through parameters as callbacks, you must define what the button does when you instance it, in this case, we switch the state to the playstate, which we are about to make
 
-#### 4. Creating a Player and Playstate
+#### 4. Creating a Player and PlayState
+Setting up the PlayState is easy, we just instance two classes, one is the player (We havent created him quite yet) the other is a temporary floor sprite.
+
+	import me.nimnon.nmengine.entity.Sprite;
+	import me.nimnon.nmengine.state.State;
+	import me.nimnon.nmengine.util.Physics;
+	
+	public class PlayState extends State {
+	
+		public Player player;
+		public Sprite sprite;
+	
+		public void create() {
+			super.create();
+	
+			player = new Player(200 - 12, -32);
+			add(player);
+	
+			sprite = new Sprite(0, 400 - 16, 400, 32);
+			sprite.makeGraphic();
+			add(sprite);
+		}
+	
+		public void update() {
+			super.update();
+			
+			Physics.collide(player, sprite);
+			
+		}
+	}
